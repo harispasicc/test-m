@@ -1,0 +1,55 @@
+name: Napravi aplikaciju
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: npm ci
+      - run: npm run sync
+      - name: Probna aplikacija (APK)
+        run: cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: {name: muljator-probna-apk, path: android/app/build/outputs/apk/debug/*.apk}
+      - name: Fajl za Google Play (AAB)
+        if: env.KEYSTORE_BASE64 != ''
+        run: |
+          printf %s "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/k.jks"
+          cd android && KEYSTORE_PATH="$RUNNER_TEMP/k.jks" ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: env.KEYSTORE_BASE64 != ''
+        with: {name: muljator-google-play-aab, path: android/app/build/outputs/bundle/release/*.aab}
+  proba:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: muljator-probna-apk, path: apk}
+      - name: Ukljuci KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Odigraj rundu na virtuelnom Androidu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: adb install -r apk/app-debug.apk && python3 test/android-proba.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: slike-sa-androida, path: slike/}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Muljator</string>
+    <string name="title_activity_main">Muljator</string>
+    <string name="package_name">com.muljator.igra</string>
+    <string name="custom_url_scheme">com.muljator.igra</string>
+</resources>

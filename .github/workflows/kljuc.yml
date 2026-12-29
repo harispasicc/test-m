@@ -1,0 +1,20 @@
+name: Napravi kljuc (samo jednom)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    env:
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - name: Provjera
+        run: |
+          [ "${{ github.event.repository.private }}" = "true" ] || { echo "Repozitorij mora biti privatan"; exit 1; }
+          [ ${#KEY_PASSWORD} -ge 8 ] || { echo "Prvo dodaj tajnu KEY_PASSWORD (najmanje 8 znakova)"; exit 1; }
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: |
+          keytool -genkeypair -keystore muljator.jks -alias muljator -keyalg RSA -keysize 2048 -validity 10000 -storepass:env KEY_PASSWORD -keypass:env KEY_PASSWORD -dname "CN=Muljator"
+          base64 -w0 muljator.jks > KEYSTORE_BASE64.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: kljuc-sacuvaj, path: "muljator.jks\nKEYSTORE_BASE64.txt", retention-days: 1}
