@@ -20,12 +20,13 @@ ZAŠTO MULJATOR
 • Zbunjeni: jedan igrač dobije sličnu riječ, a ne zna da je drugačiji
 • Preko 40 smiješnih kazni
 • Bez sadržaja o alkoholu, drogama i seksu
+• Dvoboj za dvoje: imate li istu riječ ili samo sličnu?
 • Vaše riječi: dodajte imena, mjesta i interne fore
 • Najveći lažov večeri: slika za dijeljenje s ekipom
 • Riječi se ne ponavljaju dok se izabrane teme ne potroše
 
 KAKO SE IGRA
-1. Upišite od 3 do 12 igrača.
+1. Upišite od 2 do 12 igrača.
 2. Svako tajno pogleda svoju riječ.
 3. Redom dajte po jedan trag.
 4. Raspravljajte i glasajte.
@@ -49,12 +50,13 @@ NEDEN ÜÇKAĞITÇI
 • Bizden konular: Anneanne sofrası, Düğün, Mahalle, Bayram ve 7 konu daha
 • Şaşkın modu: Bir oyuncuya benzer bir kelime gelir ama farkında değildir
 • Kaybedenlere 40 eğlenceli ceza
+• İki kişilik düello: kelimeniz aynı mı, yoksa sadece benzer mi?
 • Kendi kelimeleriniz: isimler, yerler ve aranızdaki espriler
 • Gecenin en büyük yalancısı: paylaşabileceğiniz bir resim
 • Seçtiğiniz konular bitene kadar kelimeler tekrar etmez
 
 NASIL OYNANIR
-1. 3 ile 12 arasında oyuncu ekleyin.
+1. 2 ile 12 arasında oyuncu ekleyin.
 2. Herkes kelimesine gizlice baksın.
 3. Sırayla birer ipucu verin.
 4. Tartışın ve oylayın.
@@ -77,12 +79,13 @@ Muljator is a party game for one phone. Add names, pass the phone around and let
 WHY MULJATOR
 • Confused mode: one player gets a similar word and has no idea
 • 40 funny penalties for whoever loses
+• Duel for two: same word, or just similar?
 • Your own words: names, places and inside jokes
 • Biggest liar of the night: a picture to share with the group
 • 11 topics, no repeats until your chosen ones run out
 
 HOW TO PLAY
-1. Add 3 to 12 players.
+1. Add 2 to 12 players.
 2. Everyone secretly checks their word.
 3. Take turns giving one clue.
 4. Argue and vote.
